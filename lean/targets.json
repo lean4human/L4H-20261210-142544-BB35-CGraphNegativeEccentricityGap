@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-142544-BB35-CGraphNegativeEccentricityGap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the sharp negative eigenvalue-free interval between $-1-\\sqrt{2}$ and $-2$ for finite connected $\\mathcal C$-graphs, using the survey's maximum-rule eccentricity matrix $E_{\\max}$.\n\nWrite $L=-1-\\sqrt{2}$. The target specifies the answer $(L,-2)$. Show that this interval is eigenvalue-free for every finite connected $\\mathcal C$-graph. For every $\\epsilon>0$, find a finite connected $\\mathcal C$-graph with a real $E_{\\max}$-eigenvalue $\\lambda$ satisfying $L-\\epsilon<\\lambda\\le L$. Also find a finite connected $\\mathcal C$-graph with $E_{\\max}$-eigenvalue $-2$. These witnesses rule out extending the open interval at either endpoint.",
+          "title": "The sharp negative eccentricity gap for C-graphs (Manna–Mandal–Tura, Open Problem 14.3)",
+          "value": "Determine which negative gap is uniform over the C-graph class and certify both endpoints by spectral witnesses."
+        },
+        "zh": {
+          "statement": "对有限连通 $\\mathcal C$-图，求 $-1-\\sqrt{2}$ 与 $-2$ 之间最优的负侧无特征值区间。偏心矩阵 $E_{\\max}$ 采用综述的最大值规则。\n\n记 $L=-1-\\sqrt{2}$。目标给出的答案是 $(L,-2)$。证明每张有限连通 $\\mathcal C$-图的 $E_{\\max}$ 在此区间内都没有特征值。对任意 $\\epsilon>0$，给出一张有限连通 $\\mathcal C$-图，其 $E_{\\max}$ 有实特征值 $\\lambda$ 满足 $L-\\epsilon<\\lambda\\le L$。另给出一张有限连通 $\\mathcal C$-图，其 $E_{\\max}$ 有特征值 $-2$。两类见证表明这个开区间在两端均无法外扩。",
+          "title": "Manna–Mandal–Tura 开放问题 14.3：C-图的最优负偏心谱间隙",
+          "value": "确定对连通 C-图全类成立的负侧谱间隙，并用特征值见证确定两个端点的最优性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Pallabi Manna",
+          "Santanu Mandal",
+          "Fernando C. Tura"
+        ],
+        "locator": "Open Problem 14.3 (Eccentricity), printed p. 22, the negative interval clause for C-graphs.",
+        "path": "README.md",
+        "prior_credit": "Manna, Mandal and Tura posed the problem and gave the maximum-rule reduction in Theorem 7.1. Their §3.9 reports the even-block adjacency bound of Mandal and Mehatari. Ashokan and Chithra give a minimum-rule exclusion on a restricted even-block family in Corollary 4.3.",
+        "revision": "5b5af5fac76c9233d1f33a899aded1d5948ab154",
+        "sha256": "29ba3d18d03d1be2aaae52fa335d7dfc0671c971ef90177e1d21751bb9ad8209"
+      },
+      "state": "preparing",
+      "target_digest": "d49a0861f48e34d55ad5f7085661af4f99759b01193b7632b06668d94bc9b2ca"
+    }
+  }
 }
