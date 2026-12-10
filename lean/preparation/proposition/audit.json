@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The recursion starts on the empty vertex type. At the first positive block the complement of the complete graph gives the prescribed edgeless graph.",
+      "clause": "creation-recursion",
+      "conclusion": "The graph on one block is edgeless, and each subsequent graph is the complement of the disjoint sum of the preceding graph and the new clique.",
+      "definitions": "The disjoint sum with the top simple graph on Fin a is complemented as a whole. The vertex sum gives disjoint labels to the old and new blocks.",
+      "dependencies": "This definition uses finite sum types, the top and bottom simple graphs, graph sum and graph complement from Mathlib.",
+      "hypotheses": "Definition 2.3 assumes positive sizes whose sum is the vertex count. The list validity predicate enforces positivity and the vertex construction accounts for that sum.",
+      "nonvacuity": "For two positive blocks the recursion gives the join of a clique on the first block and an independent set on the second, as in Definition 2.3.",
+      "quantifiers": "Every positive creation list is used in its given chronological order. Reversing before the recursive call makes the outer list head the last chronological block.",
+      "scope_and_credit": "The recursion is the survey’s Definition 2.3. The paper writes a union symbol and explicitly defines it as disjoint union.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The one-block edgeless graph is connected precisely at size one. Lists of length at least two and positive sizes produce a connected graph because the final complement joins the old and new blocks.",
+      "clause": "connected-finite-class",
+      "conclusion": "Each connected C-graph from Definition 2.3 is represented up to vertex relabeling. Relabeling transports distances, matrix entries and eigenvectors.",
+      "definitions": "The validity predicate specifies nonempty positive lists and graph connectedness. The vertex type on each list carries the recursively supplied Fintype instance.",
+      "dependencies": "Finiteness is provided by finite sums of Fin types, and connectivity is Mathlib SimpleGraph.Connected on the recursively constructed graph.",
+      "hypotheses": "The connected graph setting follows the survey’s use of distances. The list predicate imposes no parity or minimum final block size.",
+      "nonvacuity": "The list [1] is valid, as are the lists [1,2] and [1,1,1], which exhibit connected examples of both parities.",
+      "quantifiers": "The spectral realization predicate ranges over all lists of block sizes, and validity tests every member of each list for positivity.",
+      "scope_and_credit": "The class is the connected portion of Definition 2.3. The even-block notation of the survey and the hypotheses of Ashokan–Chithra concern specific results.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For C(1) the only distance and eccentricity are zero. Even when the equality test succeeds, its retained diagonal entry is zero.",
+      "clause": "maximum-rule",
+      "conclusion": "The pointwise definition agrees with the survey’s Section 2 matrix, entry by entry, including the values on its diagonal.",
+      "definitions": "The entry is the real-valued distance precisely when the comparison with the larger endpoint eccentricity holds. The remaining entries are zero.",
+      "dependencies": "Mathlib provides natural graph distance, extended-natural eccentricity and coercions. On these graphs the distance cast agrees with the finite extended distance.",
+      "hypotheses": "Realization supplies a finite connected graph. Consequently every extended distance and eccentricity in the comparison is finite.",
+      "nonvacuity": "In the three-vertex path, the two endpoints have distance and eccentricities equal to two. Their off-diagonal matrix entry is therefore two.",
+      "quantifiers": "The matrix definition evaluates a pair of vertices at a time. Each endpoint eccentricity takes the largest distance over the finite vertex set.",
+      "scope_and_credit": "Section 2 and Theorem 7.1 use the maximum rule. The manuscript names the minimum rule to describe the scope of Ashokan–Chithra’s separate result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The nonzero-vector condition applies even to a one-vertex graph and rules out the zero vector as a witness at every spectral parameter.",
+      "clause": "eigenvalue-realization",
+      "conclusion": "Realized lam means some admissible graph has lam in its maximum-rule spectrum, with the nonzero vector witnessing the matrix equation.",
+      "definitions": "The real vector is a vertex-indexed function. Matrix.mulVec is matrix-vector multiplication, and real scalar multiplication is pointwise.",
+      "dependencies": "The realization predicate uses the finite vertex instance, the maximum-rule matrix, Mathlib mulVec and the real scalar action on functions.",
+      "hypotheses": "The graph is finite and connected by its construction and validity predicate. The eigenvector must differ from the zero function.",
+      "nonvacuity": "The one-vertex graph has a zero matrix and a nonzero coordinate vector for eigenvalue zero, illustrating that the predicate can hold.",
+      "quantifiers": "For each real parameter lam, realized existentially quantifies a valid creation list and a vector on the vertex type of its graph.",
+      "scope_and_credit": "The survey’s spectrum is used here only for membership, so the eigenvector formulation answers the interval question without a multiplicity condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Neither endpoint lies in the strict exclusion. The left approximation and right attainment are stated in the following conjuncts.",
+      "clause": "uniform-exclusion",
+      "conclusion": "The first conjunct requires a common open interval free of eigenvalues over the entire admissible class.",
+      "definitions": "The local real constant left denotes minus one minus the nonnegative square root of two. The upper endpoint is the real number minus two.",
+      "dependencies": "This conjunct uses real square root, strict inequalities and the realization predicate. No external spectral theorem is a hypothesis.",
+      "hypotheses": "The implications restrict lam by two strict inequalities. Admissibility inside realized supplies precisely the connected finite C-graphs.",
+      "nonvacuity": "The strict band is nonempty because the square root of two exceeds one. C(1) is a member of the quantified graph class.",
+      "quantifiers": "The outer real quantifier covers every lam. Negating realization then excludes all admissible graph and eigenvector witnesses for each lam in the interval.",
+      "scope_and_credit": "The authors posed the C-graph interval question in Open Problem 14.3. The exact proposed interval and its formal obligations are specified by the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality with left is allowed. The witness cannot be the lower boundary left minus epsilon, so it falls within the proposed extension.",
+      "clause": "left-endpoint",
+      "conclusion": "Any extension to a lower left endpoint contains a witnessed spectral value when the tolerance is chosen as the amount of extension.",
+      "definitions": "This conjunct tests for a spectral witness in the interval open at left minus epsilon and closed at left.",
+      "dependencies": "The clause uses subtraction, strict and weak order on ℝ, and spectral realization for the recursively constructed class.",
+      "hypotheses": "The tolerance is strictly positive. The graph and its eigenvector obey the same connectedness, finiteness and maximum-rule conditions as in the exclusion.",
+      "nonvacuity": "Positive tolerances such as one are in the domain. The consequent requires a genuine nonzero eigenvector for each tolerance.",
+      "quantifiers": "Every positive real tolerance admits a real spectral parameter and, through realized, an admissible graph and nonzero eigenvector that may depend on the tolerance.",
+      "scope_and_credit": "This is the left sharpness obligation in the frozen manuscript, which spells out one of the requirements of the paper’s sharp interval question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value minus two is allowed at the boundary of the original open gap. Every open extension to its right contains this value.",
+      "clause": "right-endpoint",
+      "conclusion": "Any increase in the right endpoint of the proposed open gap places the witnessed eigenvalue minus two inside the enlarged interval.",
+      "definitions": "The fixed parameter is the upper endpoint of the strict band. Realization is the maximum-rule matrix-vector equation on a valid graph.",
+      "dependencies": "Lean expresses this obligation using the same realized predicate and the real literal for minus two.",
+      "hypotheses": "The right witness satisfies the same positive creation-block and connectedness requirements as every admissible graph in this target.",
+      "nonvacuity": "For the connected C-graph C(1,2), the antisymmetric vector on the two leaves gives eigenvalue minus two under the maximum rule.",
+      "quantifiers": "Realized at the fixed real parameter minus two asserts existence of an admissible graph and nonzero eigenvector, independent of the left witnesses.",
+      "scope_and_credit": "The frozen manuscript formalizes right sharpness. The survey discusses attainment of minus two in Section 7 after Corollary 7.2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dbcf8e713f39dc4cd47831b5f5e9d82fdc6488a7d7370ea4f228bdadf4aeda85",
+  "repository": "lean4human/L4H-20261210-142544-BB35-CGraphNegativeEccentricityGap",
+  "reviewer_operation": "site-review-oK0XSjHHNs8OP2snBlp_2CujHobGi7_gq7oJY9VWsQs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original 14.3 sentence explicitly asks for the sharp negative interval for both general cographs and C-graphs. The frozen manuscript registers the C-graph interval branch and specifies a candidate answer. The excerpts cover the complete creation rule, eligible graph class, maximum-rule matrix, spectral realization, uniform open-gap exclusion, approximation at the left endpoint and attainment at the right endpoint. Every excerpt is anchored in the frozen manuscript and paired with a literal Lean fragment. The other two branches are accounted for at the same paper anchor.",
+  "source_digest": "29ba3d18d03d1be2aaae52fa335d7dfc0671c971ef90177e1d21751bb9ad8209",
+  "target_id": "proposition"
+}
