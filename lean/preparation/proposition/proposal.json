@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The graph $C(\\alpha_1)$ is the edgeless graph on $\\alpha_1$ vertices. For $2\\le i\\le m$, set\n$$\nC(\\alpha_1,\\ldots,\\alpha_i)=\\overline{C(\\alpha_1,\\ldots,\\alpha_{i-1})\\sqcup K_{\\alpha_i}}.\n$$",
+      "id": "creation-recursion",
+      "lean_fragment": "((MannaMandalTura.CGraphNegativeEccentricityGap.fromReverse rest).sum\n        (⊤ : SimpleGraph (Fin a)))ᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use all connected graphs $G=C(\\alpha_1,\\ldots,\\alpha_m)$ with either parity of $m$. The connected one-block case is $C(1)$.",
+      "id": "connected-finite-class",
+      "lean_fragment": "sizes ≠ [] ∧ (∀ a ∈ sizes, 0 < a) ∧\n    (MannaMandalTura.CGraphNegativeEccentricityGap.graph sizes).Connected",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $d_G(u,w)$ be graph distance and let $e_G(u)=\\max_{w\\in V}d_G(u,w)$. The survey's matrix is\n$$\n(E_{\\max}(G))_{uw}=\n\\begin{cases}\nd_G(u,w), & d_G(u,w)=\\max\\{e_G(u),e_G(w)\\},\\\\\n0, & \\text{otherwise}.\n\\end{cases}\n$$",
+      "id": "maximum-rule",
+      "lean_fragment": "if (G.dist u v : ℕ∞) = max (G.eccent u) (G.eccent v)\n    then (G.dist u v : ℝ)\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A real eigenvalue $\\lambda$ is witnessed by a nonzero $v\\in\\mathbb R^V$ with $E_{\\max}(G)v=\\lambda v$.",
+      "id": "eigenvalue-realization",
+      "lean_fragment": "v ≠ 0 ∧\n        (MannaMandalTura.CGraphNegativeEccentricityGap.maxMatrix\n          (MannaMandalTura.CGraphNegativeEccentricityGap.graph sizes)).mulVec v = lam • v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $L=-1-\\sqrt{2}$. The target specifies the answer $(L,-2)$. Show that this interval is eigenvalue-free for every finite connected $\\mathcal C$-graph.",
+      "id": "uniform-exclusion",
+      "lean_fragment": "let left : ℝ := -1 - Real.sqrt 2\n  (∀ lam : ℝ, left < lam → lam < -2 →\n    ¬ MannaMandalTura.CGraphNegativeEccentricityGap.realized lam)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $\\epsilon>0$, find a finite connected $\\mathcal C$-graph with a real $E_{\\max}$-eigenvalue $\\lambda$ satisfying $L-\\epsilon<\\lambda\\le L$.",
+      "id": "left-endpoint",
+      "lean_fragment": "(∀ ε : ℝ, 0 < ε → ∃ lam : ℝ, left - ε < lam ∧ lam ≤ left ∧\n    MannaMandalTura.CGraphNegativeEccentricityGap.realized lam)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Also find a finite connected $\\mathcal C$-graph with $E_{\\max}$-eigenvalue $-2$.",
+      "id": "right-endpoint",
+      "lean_fragment": "MannaMandalTura.CGraphNegativeEccentricityGap.realized (-2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5b5af5fac76c9233d1f33a899aded1d5948ab154",
+  "reading": {
+    "en": {
+      "contribution": "The fixed target gives the candidate band as an exact proposition. It tests uniform exclusion on every finite connected C-graph, spectral witnesses arbitrarily close to the left endpoint from below or at it, and attainment of the right endpoint.",
+      "credit": "Pallabi Manna, Santanu Mandal and Fernando C. Tura posed the question and state the maximum-rule decomposition in Theorem 7.1. Ashokan and Chithra provide the minimum-rule exclusion on a specified even-block family in Corollary 4.3.",
+      "motivation": "Open Problem 14.3 asks for the sharp negative band for C-graphs. The survey reduces the maximum-rule eccentricity spectrum of a connected cograph to an adjacency spectrum and a block on its dominating vertices.",
+      "statement": "Determine the sharp negative eigenvalue-free interval between $-1-\\sqrt{2}$ and $-2$ for finite connected $\\mathcal C$-graphs, using the survey's maximum-rule eccentricity matrix $E_{\\max}$.\n\nWrite $L=-1-\\sqrt{2}$. The target specifies the answer $(L,-2)$. Show that this interval is eigenvalue-free for every finite connected $\\mathcal C$-graph. For every $\\epsilon>0$, find a finite connected $\\mathcal C$-graph with a real $E_{\\max}$-eigenvalue $\\lambda$ satisfying $L-\\epsilon<\\lambda\\le L$. Also find a finite connected $\\mathcal C$-graph with $E_{\\max}$-eigenvalue $-2$. These witnesses rule out extending the open interval at either endpoint.",
+      "title": "The sharp negative eccentricity gap for C-graphs (Manna–Mandal–Tura, Open Problem 14.3)"
+    },
+    "zh": {
+      "contribution": "冻结目标把候选区间写成可证可否证的精确命题，要求全类统一排除、每个左邻域内或左端点上的谱见证，以及恰取右端点的谱见证。",
+      "credit": "Pallabi Manna、Santanu Mandal 与 Fernando C. Tura 提出原题，并给出最大值规则的谱分解。Ashokan 与 Chithra 的推论 4.3 使用最小值规则，在附加块数和尾块条件下给出排除。",
+      "motivation": "开放问题 14.3 要求确定 C-图的最优负侧偏心谱间隙。综述的定理 7.1 将最大值规则的谱化为支配顶点块的谱与删去该块后所得补图的邻接谱。",
+      "statement": "对有限连通 $\\mathcal C$-图，求 $-1-\\sqrt{2}$ 与 $-2$ 之间最优的负侧无特征值区间。偏心矩阵 $E_{\\max}$ 采用综述的最大值规则。\n\n记 $L=-1-\\sqrt{2}$。目标给出的答案是 $(L,-2)$。证明每张有限连通 $\\mathcal C$-图的 $E_{\\max}$ 在此区间内都没有特征值。对任意 $\\epsilon>0$，给出一张有限连通 $\\mathcal C$-图，其 $E_{\\max}$ 有实特征值 $\\lambda$ 满足 $L-\\epsilon<\\lambda\\le L$。另给出一张有限连通 $\\mathcal C$-图，其 $E_{\\max}$ 有特征值 $-2$。两类见证表明这个开区间在两端均无法外扩。",
+      "title": "Manna–Mandal–Tura 开放问题 14.3：C-图的最优负偏心谱间隙"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-142544-BB35-CGraphNegativeEccentricityGap",
+  "review_scope": {
+    "boundary_cases": "The empty list and zero block sizes are excluded. The only connected one-block case is C(1). The gap is open at both endpoints, and the left witness allows equality with the left endpoint.",
+    "correspondence": {
+      "conclusion": "Every real number strictly between the proposed endpoints is excluded over the whole class. Each positive real tolerance has a realizable witness in the corresponding left half-open interval. The right endpoint itself must be realized.",
+      "correspondence": "The target defines graph realization by a list, a connectedness condition and a nonzero real eigenvector. The three conjuncts in wishpool_target_prop express the same exclusion and two witness obligations in the same direction.",
+      "definitions": "Definition 2.3 builds C-graphs from positive creation blocks by complementing the disjoint union with a new complete graph. Section 2 forms eccentricity by a maximum over vertices and uses the maximum of the two endpoint eccentricities for the entry test.",
+      "hypotheses": "Letters for the block sizes denote positive natural numbers in a nonempty list. The graph must be connected. Vertex types are finite, and both vectors and spectral parameters are real.",
+      "reviewer": "site-review-oK0XSjHHNs8OP2snBlp_2CujHobGi7_gq7oJY9VWsQs",
+      "scope": "This registration covers the C-graph interval branch. The general connected cograph interval and the classification of connected cographs determined by their eccentricity spectra are separate questions at the same source anchor.",
+      "source_statement": "The frozen manuscript states the C-graph interval branch of Open Problem 14.3 on printed page 22 of arXiv:2611.06981v1. It expresses the proposed endpoints by exclusion and two sharpness requirements."
+    },
+    "dependencies": "The declaration imports Mathlib and uses its graph sums, complements, connectedness, distance, eccentricity, matrix-vector multiplication and real square root. The paper decomposition informs the question and is no assumption in the target.",
+    "domains": "The target uses List ℕ for the positive creation blocks, iterated finite sums for vertices, a finite undirected simple graph, and ℝ for the matrix, eigenvalues, vectors and tolerances.",
+    "nonvacuity": "The admissible class contains C(1) and every positive creation sequence of length at least two. For example C(1,2) is a three-vertex path with maximum-rule eigenvalue −2.",
+    "preparer": "site-publication-5b5af5fac76c9233d1f33a899aded1d5948ab154",
+    "reviewer": "site-review-oK0XSjHHNs8OP2snBlp_2CujHobGi7_gq7oJY9VWsQs",
+    "source_sha256": "29ba3d18d03d1be2aaae52fa335d7dfc0671c971ef90177e1d21751bb9ad8209",
+    "target_digest": "d49a0861f48e34d55ad5f7085661af4f99759b01193b7632b06668d94bc9b2ca"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pallabi Manna",
+      "Santanu Mandal",
+      "Fernando C. Tura"
+    ],
+    "locator": "Open Problem 14.3 (Eccentricity), printed p. 22, the negative interval clause for C-graphs.",
+    "path": "README.md",
+    "prior_credit": "Manna, Mandal and Tura posed the problem and gave the maximum-rule reduction in Theorem 7.1. Their §3.9 reports the even-block adjacency bound of Mandal and Mehatari. Ashokan and Chithra give a minimum-rule exclusion on a restricted even-block family in Corollary 4.3.",
+    "revision": "5b5af5fac76c9233d1f33a899aded1d5948ab154",
+    "sha256": "29ba3d18d03d1be2aaae52fa335d7dfc0671c971ef90177e1d21751bb9ad8209"
+  },
+  "source_digest": "29ba3d18d03d1be2aaae52fa335d7dfc0671c971ef90177e1d21751bb9ad8209",
+  "sources": {
+    "README.md": {
+      "sha256": "29ba3d18d03d1be2aaae52fa335d7dfc0671c971ef90177e1d21751bb9ad8209"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ENat\n\n/-- The vertex type of a creation sequence read in reverse order. -/\ndef MannaMandalTura.CGraphNegativeEccentricityGap.Vertices : List ℕ → Type\n  | [] => PEmpty\n  | a :: rest => MannaMandalTura.CGraphNegativeEccentricityGap.Vertices rest ⊕ Fin a\n\ninstance MannaMandalTura.CGraphNegativeEccentricityGap.vertexFintype :\n    (rev : List ℕ) → Fintype (MannaMandalTura.CGraphNegativeEccentricityGap.Vertices rev)\n  | [] => inferInstanceAs (Fintype PEmpty)\n  | a :: rest => by\n      change Fintype (MannaMandalTura.CGraphNegativeEccentricityGap.Vertices rest ⊕ Fin a)\n      letI := MannaMandalTura.CGraphNegativeEccentricityGap.vertexFintype rest\n      infer_instance\n\n/-- Taking the complement at the first step gives the edgeless base graph. -/\ndef MannaMandalTura.CGraphNegativeEccentricityGap.fromReverse :\n    (rev : List ℕ) → SimpleGraph (MannaMandalTura.CGraphNegativeEccentricityGap.Vertices rev)\n  | [] => ⊥\n  | a :: rest =>\n      ((MannaMandalTura.CGraphNegativeEccentricityGap.fromReverse rest).sum\n        (⊤ : SimpleGraph (Fin a)))ᶜ\n\n/-- The C-graph of Definition 2.3, with sizes in chronological order. -/\ndef MannaMandalTura.CGraphNegativeEccentricityGap.graph (sizes : List ℕ) :\n    SimpleGraph (MannaMandalTura.CGraphNegativeEccentricityGap.Vertices sizes.reverse) :=\n  MannaMandalTura.CGraphNegativeEccentricityGap.fromReverse sizes.reverse\n\n/-- A connected member of the class has a nonempty list of positive blocks. -/\ndef MannaMandalTura.CGraphNegativeEccentricityGap.valid (sizes : List ℕ) : Prop :=\n  sizes ≠ [] ∧ (∀ a ∈ sizes, 0 < a) ∧\n    (MannaMandalTura.CGraphNegativeEccentricityGap.graph sizes).Connected\n\n/-- The maximum-rule eccentricity matrix from §2 of the survey. -/\nnoncomputable def MannaMandalTura.CGraphNegativeEccentricityGap.maxMatrix\n    {V : Type} (G : SimpleGraph V) : Matrix V V ℝ := by\n  classical\n  exact fun u v =>\n    if (G.dist u v : ℕ∞) = max (G.eccent u) (G.eccent v)\n    then (G.dist u v : ℝ)\n    else 0\n\n/-- The eigenvalue occurs on a finite connected C-graph of Definition 2.3. -/\ndef MannaMandalTura.CGraphNegativeEccentricityGap.realized (lam : ℝ) : Prop :=\n  ∃ sizes : List ℕ, MannaMandalTura.CGraphNegativeEccentricityGap.valid sizes ∧\n    ∃ v : MannaMandalTura.CGraphNegativeEccentricityGap.Vertices sizes.reverse → ℝ,\n      v ≠ 0 ∧\n        (MannaMandalTura.CGraphNegativeEccentricityGap.maxMatrix\n          (MannaMandalTura.CGraphNegativeEccentricityGap.graph sizes)).mulVec v = lam • v\n\n/-- Open Problem 14.3, C-graph interval branch. The open band is uniformly\neigenvalue-free, with witnesses against extending it at either endpoint. -/\ndef wishpool_target_prop : Prop :=\n  let left : ℝ := -1 - Real.sqrt 2\n  (∀ lam : ℝ, left < lam → lam < -2 →\n    ¬ MannaMandalTura.CGraphNegativeEccentricityGap.realized lam) ∧\n  (∀ ε : ℝ, 0 < ε → ∃ lam : ℝ, left - ε < lam ∧ lam ≤ left ∧\n    MannaMandalTura.CGraphNegativeEccentricityGap.realized lam) ∧\n  MannaMandalTura.CGraphNegativeEccentricityGap.realized (-2)\n",
+    "state": "preparing",
+    "target_digest": "d49a0861f48e34d55ad5f7085661af4f99759b01193b7632b06668d94bc9b2ca"
+  },
+  "target_id": "proposition"
+}

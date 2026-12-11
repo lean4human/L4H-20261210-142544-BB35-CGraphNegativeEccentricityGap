@@ -24,6 +24,30 @@
           "value": "确定对连通 C-图全类成立的负侧谱间隙，并用特征值见证确定两个端点的最优性。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty list and zero block sizes are excluded. The only connected one-block case is C(1). The gap is open at both endpoints, and the left witness allows equality with the left endpoint.",
+        "correspondence": {
+          "conclusion": "Every real number strictly between the proposed endpoints is excluded over the whole class. Each positive real tolerance has a realizable witness in the corresponding left half-open interval. The right endpoint itself must be realized.",
+          "correspondence": "The target defines graph realization by a list, a connectedness condition and a nonzero real eigenvector. The three conjuncts in wishpool_target_prop express the same exclusion and two witness obligations in the same direction.",
+          "definitions": "Definition 2.3 builds C-graphs from positive creation blocks by complementing the disjoint union with a new complete graph. Section 2 forms eccentricity by a maximum over vertices and uses the maximum of the two endpoint eccentricities for the entry test.",
+          "hypotheses": "Letters for the block sizes denote positive natural numbers in a nonempty list. The graph must be connected. Vertex types are finite, and both vectors and spectral parameters are real.",
+          "reviewer": "site-review-oK0XSjHHNs8OP2snBlp_2CujHobGi7_gq7oJY9VWsQs",
+          "scope": "This registration covers the C-graph interval branch. The general connected cograph interval and the classification of connected cographs determined by their eccentricity spectra are separate questions at the same source anchor.",
+          "source_statement": "The frozen manuscript states the C-graph interval branch of Open Problem 14.3 on printed page 22 of arXiv:2611.06981v1. It expresses the proposed endpoints by exclusion and two sharpness requirements."
+        },
+        "dependencies": "The declaration imports Mathlib and uses its graph sums, complements, connectedness, distance, eccentricity, matrix-vector multiplication and real square root. The paper decomposition informs the question and is no assumption in the target.",
+        "domains": "The target uses List ℕ for the positive creation blocks, iterated finite sums for vertices, a finite undirected simple graph, and ℝ for the matrix, eigenvalues, vectors and tolerances.",
+        "evidence": {
+          "audit_sha256": "d9981da043e65106c0a7e6254c468b27efb8eb45f19743ac2618261c1c9a9ef7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dbcf8e713f39dc4cd47831b5f5e9d82fdc6488a7d7370ea4f228bdadf4aeda85"
+        },
+        "nonvacuity": "The admissible class contains C(1) and every positive creation sequence of length at least two. For example C(1,2) is a three-vertex path with maximum-rule eigenvalue −2.",
+        "preparer": "site-publication-5b5af5fac76c9233d1f33a899aded1d5948ab154",
+        "reviewer": "site-review-oK0XSjHHNs8OP2snBlp_2CujHobGi7_gq7oJY9VWsQs",
+        "source_sha256": "29ba3d18d03d1be2aaae52fa335d7dfc0671c971ef90177e1d21751bb9ad8209",
+        "target_digest": "d49a0861f48e34d55ad5f7085661af4f99759b01193b7632b06668d94bc9b2ca"
+      },
       "source": {
         "authors": [
           "Pallabi Manna",
@@ -36,7 +60,7 @@
         "revision": "5b5af5fac76c9233d1f33a899aded1d5948ab154",
         "sha256": "29ba3d18d03d1be2aaae52fa335d7dfc0671c971ef90177e1d21751bb9ad8209"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d49a0861f48e34d55ad5f7085661af4f99759b01193b7632b06668d94bc9b2ca"
     }
   }
